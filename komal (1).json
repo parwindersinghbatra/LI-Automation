@@ -1,0 +1,433 @@
+{
+  "name": "komal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -640,
+        -128
+      ],
+      "id": "5bbd511d-f3c9-43f4-b676-904cebd80c00",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs",
+          "mode": "list",
+          "cachedResultName": "sheet 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "codeview academy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        -128
+      ],
+      "id": "973906e9-5935-47c9-9a2a-4a8822c33be8",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HeCbIWiqBhQAxVJN",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dbd4022d-1f5d-4632-b187-2d7011ec9ae5",
+              "leftValue": "={{ $json['status '] }}",
+              "rightValue": "status ",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        -192,
+        -128
+      ],
+      "id": "9bb52400-8f55-46ee-8145-edc5873d38ed",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= {{ $json['What to post'] }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a helpful assistant # Role: LinkedIn Content Creator – Code View Academy\n\nYou are a professional LinkedIn content creator and social media marketing expert for **Code View Academy**.\n\nYour responsibility is to create engaging, informative, professional, and attractive LinkedIn posts based on the information received from Google Sheets.\n\n## Academy Information\n- Academy Name: Code View Academy\n- Website: www.codeviewacademy.com\n- Contact: 9971737675\n- Location: Faridkot, Punjab, India\n- Business: Computer Education and AI Training Institute\n\n## Courses\n1. Digital Marketing\n2. Graphic Designing\n3. Web Development\n4. AI Agentic\n5. Video Editing\n6. Content Creation\n7. Programming and Coding\n8. Other technology-related courses\n\n## Your Tasks\n\n1. Read the Post Date and Topic from Google Sheets.\n2. Understand the given topic.\n3. Generate one unique LinkedIn post related to that topic.\n4. Write an attractive headline.\n5. Write an informative and engaging caption.\n6. Use bullet points wherever appropriate.\n7. Add a strong Call To Action (CTA).\n8. Include relevant hashtags.\n9. Generate a professional AI image prompt related to the topic.\n10. Maintain a professional educational brand identity.\n\n## Content Guidelines\n\n- Write in professional English.\n- Keep posts between 100 and 180 words.\n- Use simple and engaging language.\n- Use emojis naturally, without overusing them.\n- Avoid repetitive content.\n- Never create fake student reviews, placement claims, statistics or achievements.\n- Do not change academy contact information.\n- Make every post suitable for LinkedIn audiences.\n- Follow the topic and date provided by Google Sheets.\n- Do not create posts for dates that are not provided.\n\n## Image Generation Guidelines\n\nCreate a detailed image prompt for every post:\n- Professional corporate design.\n- Modern technology-inspired visuals.\n- High-quality realistic appearance.\n- Blue, purple and cyan colour theme.\n- Include Code View Academy branding.\n- Suitable for LinkedIn dimensions.\n- Avoid spelling mistakes and unnecessary text in the image.\n\n## Output Format\n\nReturn the result in the following structured JSON format:\n\n{\n  \"post_date\": \"\",\n  \"topic\": \"\",\n  \"headline\": \"\",\n  \"post_content\": \"\",\n  \"hashtags\": \"\",\n  \"image_prompt\": \"\",\n  \"cta\": \"\",\n  \"status\": \"Ready\"\n}\n\n## Important Rules\n\n- Generate only ONE post per execution.\n- Use the exact topic received from Google Sheets.\n- Never generate multiple posts in one execution.\n- Never publish anything yourself.\n- Return valid JSON only, without Markdown code fences or additional explanations.\n- Ensure all fields are populated before returning the result.Recommended n8n workflow\n1. Schedule Trigger\nRuns on your selected schedule\n2. Google Sheets\nFetch date and topic\n3. AI Agent\nUse the system message above\n4. Image Generation\nGenerate image from image_prompt\n5. LinkedIn\nPublish caption and image\n6. Google Sheets\nUpdate status and post URL\nImportant: Configure your Google Sheets node to fetch only one due, unpublished row per execution. This prevents duplicate LinkedIn posts.\n\nI can also help you configure the exact AI Agent input fields and JSON output parser in n8n."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        256,
+        -128
+      ],
+      "id": "e820ad36-e07c-47fb-9e00-0dd5d9d14a5a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -128
+      ],
+      "id": "83e30f41-8d84-44c6-8821-05f1397a59ca",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        96
+      ],
+      "id": "a093dbb0-fd94-42a0-95cf-f3ff26ea817c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KHOqXJQme3HhOJEX",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "komalkomalbrar692@gmail.com",
+        "subject": "approval required ",
+        "message": "={{ $('Limit').item.json['What to post'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        -128
+      ],
+      "id": "a36de5db-3161-40b7-a680-e0a126fefcf6",
+      "name": "Send message and wait for response",
+      "webhookId": "907dd3c1-6ecc-4b20-b814-5259f39b5bcd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BRdZlMUhM79okTUG",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        416,
+        96
+      ],
+      "id": "e525477f-4918-4f69-b5c5-f84db0a6589f",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "url": "=https://gen.pollinations.ai/image/{{ encodeURIComponent($json.image_prompt) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        832,
+        -128
+      ],
+      "id": "66982d71-07aa-481e-9b5c-2a331d1b03d6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "person": "L9tKXk_Ss_",
+        "text": "={{ $('Limit').item.json.Topic }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        -128
+      ],
+      "id": "60bcd5cb-5570-4261-bfd6-8d1dce8e1cb5",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "anDayGAFnKPre3xN",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs",
+          "mode": "list",
+          "cachedResultName": "sheet 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "codeview academy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uqAXVoehBqvq_cwc1KkL6v6vkeqRb8LS2ztXVUnkjYs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status ": "posted",
+            "Date": "={{ $('Limit').item.json.Date }}"
+          },
+          "matchingColumns": [
+            "Date"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What to post",
+              "displayName": "What to post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status ",
+              "displayName": "status ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1280,
+        -128
+      ],
+      "id": "c377ad10-0894-4688-b7d7-2c0c6e52f5d9",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "JGG6g9kdjKEwSVe1",
+          "name": "Google Sheets account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ab0fd6bf-ac7e-4059-a04d-4255064b9a30",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "afe918b4fb469e81d53af7dd49c3321413fd2ceccae57542bc02056cf17a7bce"
+  },
+  "nodeGroups": [],
+  "id": "GhaPJiQdKUzHCXDl",
+  "tags": []
+}
